@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 32,
-    lineHeight: 44,
+    lineHeight: 24,
     fontWeight: 600,
   },
   link: {
