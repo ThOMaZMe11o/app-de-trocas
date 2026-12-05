@@ -13,7 +13,10 @@ const tipos = {
 };
 
 type Tipo = keyof typeof tipos;
+// typeof tipo pega o formato do objeto
+// keyof typeof tipos pega as chaves do objeto
 
+// Partial<...> permite que uma data esteja ausente 
 const escala: Partial<Record<string, Tipo>> = {
   '2026-12-02': 'normal',
   '2026-12-04': 'normal',
@@ -43,8 +46,8 @@ const meses = [
 const semana = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 
 type CabecalhoProps = {
-  month: Pick<Date, 'getMonth' | 'getFullYear'>;
-  addMonth: (quantidade: number) => void;
+  month: Pick<Date, 'getMonth' | 'getFullYear'>; // precisamos apenas do mês e do ano
+  addMonth: (quantidade: number) => void; // função para adicionar ou subtrair meses, ou seja as setinhas
 };
 
 function Cabecalho({ month, addMonth }: CabecalhoProps) {
@@ -55,20 +58,20 @@ function Cabecalho({ month, addMonth }: CabecalhoProps) {
           style={styles.seta}
           accessibilityRole="button"
           accessibilityLabel="Mês anterior"
-          onPress={() => addMonth(-1)}
+          onPress={() => addMonth(-1)} // diminui o mês em 1
         >
           <ThemedText style={styles.simbolo}>‹</ThemedText>
         </Pressable>
 
         <ThemedText style={styles.mes}>
-          {meses[month.getMonth()]} {month.getFullYear()}
+          {meses[month.getMonth()]} {month.getFullYear()} 
         </ThemedText>
 
         <Pressable
           style={styles.seta}
           accessibilityRole="button"
           accessibilityLabel="Próximo mês"
-          onPress={() => addMonth(1)}
+          onPress={() => addMonth(1)} // aumenta o mês em 1
         >
           <ThemedText style={styles.simbolo}>›</ThemedText  >
         </Pressable>
@@ -85,6 +88,7 @@ function Cabecalho({ month, addMonth }: CabecalhoProps) {
   );
 }
 
+// Componente para renderizar cada dia do calendário
 const Dia: NonNullable<CalendarProps['dayComponent']> = ({ date, marking, onPress }) => {
   if (!date) return null;
 
