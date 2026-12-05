@@ -3,20 +3,45 @@ import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { Input } from '@/components/input';
 import { colors } from '@/constants/colors';
+import { useState } from 'react';
 
 export default function LoginScreen() {
+// setando o useState para reconhecer a etapa da autenticação
+const [etapa, setEtapa] = useState<'email' | 'senha'>('email');
+const [email, setEmail] = useState('');
+const [senha, setSenha] = useState('');
 
+// Se pedir senha vai aparecer o input de senha
+const pedindoSenha = etapa === 'senha';
+
+function handleContinuar() {
+    // se etapa for email e já tiver recebido, vai setar a etapa como senha
+    if (etapa === 'email' && email.trim()) {
+        setEtapa('senha')
+    }
+}
 
     return (
-        <ScrollView>
+        <ScrollView keyboardShouldPersistTaps='handled'>
             <ThemedView style={styles.container}>
                 <ThemedView style={styles.hero} />
 
                 <ThemedView style={styles.form}>
-                    <Input style={styles.input} placeholder="Escreva seu e-mail" placeholderTextColor="gray" keyboardType="email-address" autoCapitalize="none" autoComplete="email"/>
+                    <Input style={styles.input} 
+                    key={etapa} 
+                    // pedindo senha então digite sua senha senão digite seu email
+                    placeholder={pedindoSenha ? 'Digite sua senha' : 'Digite seu e-mail'} 
+                    placeholderTextColor="gray" 
+                    value={pedindoSenha ? senha : email}
+                    onChangeText={pedindoSenha ? setSenha : setEmail}
+                    keyboardType={pedindoSenha ? 'default' : 'email-address'}
+                    autoComplete={pedindoSenha ? 'current-password': 'email'}
+                    autoCapitalize="none"
+                    secureTextEntry={pedindoSenha}
+                    />
 
-                    <Pressable style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}>
-                        <ThemedText style={styles.primaryButtonText}>Continuar</ThemedText>
+                    <Pressable onPress={handleContinuar} style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}>
+                      <ThemedText style={styles.primaryButtonText}>Continuar</ThemedText>
                     </Pressable>
 
                     <ThemedText style={styles.divider}>ou</ThemedText>
