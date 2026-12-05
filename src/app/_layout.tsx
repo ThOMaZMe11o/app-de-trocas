@@ -5,7 +5,7 @@ import { useColorScheme } from 'react-native';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 
 export const unstable_settings = {
-  initialRouteName: 'splash',
+  initialRouteName: 'home',
 };
 
 SplashScreen.preventAutoHideAsync();  
