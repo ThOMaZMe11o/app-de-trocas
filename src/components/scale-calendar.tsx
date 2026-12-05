@@ -90,10 +90,10 @@ function Cabecalho({ month, addMonth }: CabecalhoProps) {
 
 // Componente para renderizar cada dia do calendário
 const Dia: NonNullable<CalendarProps['dayComponent']> = ({ date, marking, onPress }) => {
-  if (!date) return null;
+  if (!date) return null; // retorna null se a data não estiver disponível
 
-  const tipo = escala[date.dateString];
-  const evento = tipo ? tipos[tipo] : undefined;
+  const tipo = escala[date.dateString]; // busca a data no mapa para encontrar o tipo de evento
+  const evento = tipo ? tipos[tipo] : undefined; // busca o evento correspondente ao tipo encontrado
   const selecionado = !!marking?.selected;
   const textoEscuro = tipo === 'colega' || tipo === 'folga';
 
